@@ -3,8 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/user1303836/kumi/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/user1303836/kumi/actions/workflows/ci.yml/badge.svg?branch=main"></a>
-  <a href="https://github.com/user1303836/kumi/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/user1303836/kumi?label=release"></a>
+  <a href="https://github.com/jarrensj/kwaji-kumi/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/jarrensj/kwaji-kumi/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <img alt="Ableton Live 12" src="https://img.shields.io/badge/Ableton%20Live-12-111111">
   <img alt="REAPER 7" src="https://img.shields.io/badge/REAPER-7-111111">
   <img alt="Renoise 3.5" src="https://img.shields.io/badge/Renoise-3.5-111111">
@@ -19,27 +18,27 @@
 
 **Kumi is a general-purpose AI agent that works alongside you in your DAW.** Kumi currently supports Ableton Live, REAPER and Renoise, with the same abilities in each: it reads your project, changes almost anything in it, listens to the result and learns your sounds, your taste and your habits. You ask in plain words, in a chat that runs in your terminal. Kumi plans the change, makes it and lists each step in its history with an undo. The longer you use Kumi, the more familiar Kumi is with how you work, your preferences, and your patterns as a producer.
 
+> **This fork is for a Kumi you build yourself.** To run it with REAPER, with updates, downloads and other network defaults turned off, follow **[LOCAL_SETUP.md](LOCAL_SETUP.md)**. It's a fork of [user1303836/kumi](https://github.com/user1303836/kumi), which made Kumi.
+
 https://github.com/user-attachments/assets/f53fe0be-c9a9-476e-a1d5-efe3dc429526
 
 ## Quickstart
 
-Get started with one command in Terminal on a Mac or PowerShell on Windows.
-
-On a Mac or Linux:
+Build Kumi from this repository. You need git and Rust, through [rustup](https://rustup.rs/). On a Mac:
 
 ```sh
-curl -fsSL https://github.com/user1303836/kumi/releases/latest/download/install.sh | sh
+git clone https://github.com/jarrensj/kwaji-kumi.git
+cd kwaji-kumi
+cargo build --release --locked --workspace --bins
+cargo build --release --locked -p reaper-kumi
+./target/release/kumi
 ```
 
-On Windows:
-
-```powershell
-irm https://github.com/user1303836/kumi/releases/latest/download/install.ps1 | iex
-```
+The second build is REAPER's extension. For Windows and Linux, see [DEVELOPMENT.md](DEVELOPMENT.md).
 
 Follow Kumi's guided setup.
 
-Next time, open a terminal and type `kumi`, then open your DAW (Live, REAPER or Renoise, before or after Kumi): Kumi connects to the one that's open.
+Next time, run `./target/release/kumi` again ([LOCAL_SETUP.md](LOCAL_SETUP.md#2-turn-off-the-network-defaults) has a `kumi` alias), then open your DAW (Live, REAPER or Renoise, before or after Kumi): Kumi connects to the one that's open.
 
 > [!NOTE]
 > Kumi runs in a terminal window, but you don't need to know any commands. Click an example to edit it before sending. Type `/` to browse commands or `@` to pick a track or device. Drag across text to copy it, or double-click a word. On longer tasks, Kumi shows what just finished and what’s underway. Press Ctrl+O for live details.
@@ -93,7 +92,7 @@ With more than one installed, setup asks which you work in; `/daw` switches late
 <details>
 <summary><b>Can I use Kumi from Hermes Agent?</b></summary>
 
-Yes. Kumi is also a [Hermes Agent](https://hermes-agent.nousresearch.com) plugin: `hermes plugins install kumi` (on Hermes v0.22.7 and v0.23.0, see the guide) and `hermes plugins enable kumi`, then ask Hermes to set up Kumi for your DAW. Hermes stays your agent and asks before each change (unless its approvals are off), and Kumi keeps its HISTORY, with an undo while Kumi runs. See [Kumi for Hermes Agent](docs/en/HERMES.md).
+Yes. Kumi is also a [Hermes Agent](https://hermes-agent.nousresearch.com) plugin: `hermes plugins install kumi` (on Hermes v0.22.7 and v0.23.0, see the guide) and `hermes plugins enable kumi`, then ask Hermes to set up Kumi for your DAW. The plugin downloads the original project's published release, not your build. Hermes stays your agent and asks before each change (unless its approvals are off), and Kumi keeps its HISTORY, with an undo while Kumi runs. See [Kumi for Hermes Agent](docs/en/HERMES.md).
 
 </details>
 

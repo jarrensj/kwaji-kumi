@@ -11,9 +11,9 @@ pub static KUMI: LazyLock<&'static str> = LazyLock::new(|| if *INSTALLED { "kumi
 /// The command that starts Kumi: "kumi" or "cargo run -p kumi --".
 pub static KUMI_START: LazyLock<&'static str> = LazyLock::new(|| if *INSTALLED { "kumi" } else { "cargo run -p kumi --" });
 
-/// The one-liners that install Kumi, or repair it, as the READMEs give them: Kumi's one copy of each. install.sh,
-/// install.ps1, the launchers they write and the READMEs repeat them, and tests keep every copy the same, so a
-/// new address goes here first and the tests name each place to follow.
+/// The one-liners that install Kumi's published release, or repair it: Kumi's one copy of each. install.sh, install.ps1
+/// and the launchers they write repeat them, and tests keep every copy the same, so a new address goes here first and
+/// the tests name each place to follow. This fork's READMEs leave them out: they build Kumi from its source.
 pub const INSTALL_SH: &str = "curl -fsSL https://github.com/user1303836/kumi/releases/latest/download/install.sh | sh";
 pub const INSTALL_PS1: &str = "irm https://github.com/user1303836/kumi/releases/latest/download/install.ps1 | iex";
 /// This computer's one-liner.

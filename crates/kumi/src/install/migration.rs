@@ -121,8 +121,9 @@ mod tests {
             include_str!(concat!(env!("KUMI_WORKSPACE"), "/README.ja.md")),
             include_str!(concat!(env!("KUMI_WORKSPACE"), "/README.zh-CN.md")),
         ];
+        // This fork's READMEs build Kumi from its own source, so none gives the one-liners, which install upstream's release.
         for readme in readmes {
-            assert!(readme.contains(&format!("\n{INSTALL_SH}\n")) && readme.contains(&format!("\n{INSTALL_PS1}\n")));
+            assert!(!readme.contains(INSTALL_SH) && !readme.contains(INSTALL_PS1));
         }
         // No other address for them, on main or a release, but a release's own (for one before native Kumi).
         let address = regex::Regex::new(

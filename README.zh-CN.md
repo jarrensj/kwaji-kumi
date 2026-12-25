@@ -3,8 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/user1303836/kumi/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/user1303836/kumi/actions/workflows/ci.yml/badge.svg?branch=main"></a>
-  <a href="https://github.com/user1303836/kumi/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/user1303836/kumi?label=release"></a>
+  <a href="https://github.com/jarrensj/kwaji-kumi/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/jarrensj/kwaji-kumi/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <img alt="Ableton Live 12" src="https://img.shields.io/badge/Ableton%20Live-12-111111">
   <img alt="REAPER 7" src="https://img.shields.io/badge/REAPER-7-111111">
   <img alt="Renoise 3.5" src="https://img.shields.io/badge/Renoise-3.5-111111">
@@ -19,27 +18,27 @@
 
 **Kumi 是一个通用 AI 代理，在你的 DAW 里与你并肩工作。** 它目前支持 Ableton Live、REAPER 和 Renoise，在每个 DAW 中的能力都一样：读取你的工程，几乎可以修改其中的任何东西，聆听结果，并学习你的声音、口味和习惯。你在终端里运行的聊天中用平常的话提出要求；Kumi 规划修改、执行修改，并把每一步连同撤销一起记在它的历史记录里。你用 Kumi 越久，它就越熟悉你的工作方式、你的偏好，以及你作为制作人的习惯。
 
+> **这个分支用于运行你自己构建的 Kumi。** 要关闭更新检查、下载等默认的联网行为，并配合 REAPER 使用，请按照 **[LOCAL_SETUP.md](LOCAL_SETUP.md)**（英文）操作。本仓库是 Kumi 原项目 [user1303836/kumi](https://github.com/user1303836/kumi) 的分支。
+
 https://github.com/user-attachments/assets/f53fe0be-c9a9-476e-a1d5-efe3dc429526
 
 ## 快速开始
 
-在 Mac 的终端或 Windows 的 PowerShell 中，一条命令即可开始。
-
-Mac 或 Linux：
+从本仓库构建 Kumi。你需要 git，以及通过 [rustup](https://rustup.rs/) 安装的 Rust。在 Mac 上：
 
 ```sh
-curl -fsSL https://github.com/user1303836/kumi/releases/latest/download/install.sh | sh
+git clone https://github.com/jarrensj/kwaji-kumi.git
+cd kwaji-kumi
+cargo build --release --locked --workspace --bins
+cargo build --release --locked -p reaper-kumi
+./target/release/kumi
 ```
 
-Windows：
-
-```powershell
-irm https://github.com/user1303836/kumi/releases/latest/download/install.ps1 | iex
-```
+第二条构建命令生成 REAPER 的扩展。Windows 和 Linux 请参阅 [DEVELOPMENT.md](DEVELOPMENT.md)（英文）。
 
 按照 Kumi 的引导完成设置。
 
-之后，打开终端并输入 `kumi`，再打开你的 DAW（Live、REAPER 或 Renoise，在 Kumi 之前或之后打开都可以）：Kumi 会连接到开着的那个。
+之后，再次运行 `./target/release/kumi`（`kumi` 别名见 [LOCAL_SETUP.md](LOCAL_SETUP.md#2-turn-off-the-network-defaults)），再打开你的 DAW（Live、REAPER 或 Renoise，在 Kumi 之前或之后打开都可以）：Kumi 会连接到开着的那个。
 
 > [!NOTE]
 > Kumi 在终端窗口中运行，但你不需要会任何命令。可以单击示例，编辑后再发送。输入 `/` 可浏览命令，输入 `@` 可选择音轨或设备。拖过文字即可复制，双击可复制一个词。任务较长时，Kumi 会显示刚刚完成的步骤和当前操作。按 Ctrl+O 可查看实时详情。
@@ -93,7 +92,7 @@ irm https://github.com/user1303836/kumi/releases/latest/download/install.ps1 | i
 <details>
 <summary><b>能在 Hermes Agent 中使用吗？</b></summary>
 
-可以。Kumi 也是 [Hermes Agent](https://hermes-agent.nousresearch.com) 的插件：运行 `hermes plugins install kumi`（在 Hermes v0.22.7 和 v0.23.0 上请看指南）和 `hermes plugins enable kumi`，然后让 Hermes 为你的 DAW 设置 Kumi。智能体仍然是 Hermes，每次修改前都会征求你的同意（除非你关闭了确认），Kumi 会记录 HISTORY，在 Kumi 运行期间可以撤销。详见 [Kumi for Hermes Agent](docs/zh-CN/HERMES.md)。
+可以。Kumi 也是 [Hermes Agent](https://hermes-agent.nousresearch.com) 的插件：运行 `hermes plugins install kumi`（在 Hermes v0.22.7 和 v0.23.0 上请看指南）和 `hermes plugins enable kumi`，然后让 Hermes 为你的 DAW 设置 Kumi。该插件下载的是原项目发布的版本，而不是你自己构建的版本。智能体仍然是 Hermes，每次修改前都会征求你的同意（除非你关闭了确认），Kumi 会记录 HISTORY，在 Kumi 运行期间可以撤销。详见 [Kumi for Hermes Agent](docs/zh-CN/HERMES.md)。
 
 </details>
 

@@ -3,8 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/user1303836/kumi/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/user1303836/kumi/actions/workflows/ci.yml/badge.svg?branch=main"></a>
-  <a href="https://github.com/user1303836/kumi/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/user1303836/kumi?label=release"></a>
+  <a href="https://github.com/jarrensj/kwaji-kumi/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/jarrensj/kwaji-kumi/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <img alt="Ableton Live 12" src="https://img.shields.io/badge/Ableton%20Live-12-111111">
   <img alt="REAPER 7" src="https://img.shields.io/badge/REAPER-7-111111">
   <img alt="Renoise 3.5" src="https://img.shields.io/badge/Renoise-3.5-111111">
@@ -19,27 +18,27 @@
 
 **Kumi は、DAW の中であなたと一緒に作業する汎用の AI エージェントです。** 現在は Ableton Live、REAPER、Renoise に対応し、どの DAW でも同じことができます。プロジェクトを読み、その中のほぼすべてを変更し、結果を聴き、あなたの音、好み、癖を学びます。ターミナルで動くチャットに、普段の言葉で頼みます。Kumi は変更を計画して実行し、各ステップを取り消し付きで履歴に残します。使うほどに、Kumi はあなたの作業のしかた、好み、プロデューサーとしてのパターンをよく知るようになります。
 
+> **このフォークは、自分でビルドした Kumi を使うためのものです。** 更新の確認やダウンロードなど、ネットワークを使う既定の動作を切り、REAPER と一緒に使うには **[LOCAL_SETUP.md](LOCAL_SETUP.md)**（英語）に従ってください。Kumi を作った [user1303836/kumi](https://github.com/user1303836/kumi) のフォークです。
+
 https://github.com/user-attachments/assets/f53fe0be-c9a9-476e-a1d5-efe3dc429526
 
 ## クイックスタート
 
-Mac ではターミナル、Windows では PowerShell で、コマンド一つで始められます。
-
-Mac または Linux：
+このリポジトリから Kumi をビルドします。git と、[rustup](https://rustup.rs/) で入れた Rust が必要です。Mac では：
 
 ```sh
-curl -fsSL https://github.com/user1303836/kumi/releases/latest/download/install.sh | sh
+git clone https://github.com/jarrensj/kwaji-kumi.git
+cd kwaji-kumi
+cargo build --release --locked --workspace --bins
+cargo build --release --locked -p reaper-kumi
+./target/release/kumi
 ```
 
-Windows：
-
-```powershell
-irm https://github.com/user1303836/kumi/releases/latest/download/install.ps1 | iex
-```
+2 つ目のビルドは REAPER の拡張機能です。Windows と Linux については [DEVELOPMENT.md](DEVELOPMENT.md)（英語）を参照してください。
 
 Kumi のガイド付きセットアップに従ってください。
 
-次回からは、ターミナルを開いて `kumi` と入力し、DAW（Live、REAPER、Renoise。Kumi の前でも後でもかまいません）を開きます。Kumi は開いている DAW につながります。
+次回からは、もう一度 `./target/release/kumi` を実行し（`kumi` のエイリアスは [LOCAL_SETUP.md](LOCAL_SETUP.md#2-turn-off-the-network-defaults) にあります）、DAW（Live、REAPER、Renoise。Kumi の前でも後でもかまいません）を開きます。Kumi は開いている DAW につながります。
 
 > [!NOTE]
 > Kumi はターミナルのウィンドウで動きますが、コマンドを知っている必要はありません。例文をクリックすると、編集してから送信できます。`/` でコマンドを探したり、`@` でトラックやデバイスを選んだりできます。テキストはドラッグするだけでコピーでき、ダブルクリックで単語をコピーできます。時間のかかる作業では、直前に終わった内容と現在の作業が表示されます。Ctrl+O で進行中の作業の詳細を確認できます。
@@ -93,7 +92,7 @@ Kumi のガイド付きセットアップに従ってください。
 <details>
 <summary><b>Hermes Agent から使えますか？</b></summary>
 
-はい。Kumi は [Hermes Agent](https://hermes-agent.nousresearch.com) のプラグインでもあります。`hermes plugins install kumi`（Hermes v0.22.7 と v0.23.0 ではガイドを見てください）と `hermes plugins enable kumi` のあと、DAW 用に Kumi をセットアップするよう Hermes に頼んでください。エージェントは Hermes のままで、変更の前には毎回確認があり（承認をオフにしていない限り）、Kumi は HISTORY を記録します。Kumi が動いているあいだは取り消せます。詳しくは [Kumi for Hermes Agent](docs/ja/HERMES.md) を見てください。
+はい。Kumi は [Hermes Agent](https://hermes-agent.nousresearch.com) のプラグインでもあります。`hermes plugins install kumi`（Hermes v0.22.7 と v0.23.0 ではガイドを見てください）と `hermes plugins enable kumi` のあと、DAW 用に Kumi をセットアップするよう Hermes に頼んでください。このプラグインがダウンロードするのは元のプロジェクトの公開リリースで、自分でビルドしたものではありません。エージェントは Hermes のままで、変更の前には毎回確認があり（承認をオフにしていない限り）、Kumi は HISTORY を記録します。Kumi が動いているあいだは取り消せます。詳しくは [Kumi for Hermes Agent](docs/ja/HERMES.md) を見てください。
 
 </details>
 
